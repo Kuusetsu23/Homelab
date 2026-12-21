@@ -59,9 +59,8 @@ Catatan: disk OS dan disk data terpisah. `/mnt/Storage1` bukan entri `/etc/fstab
 | Samba | `:139`, `:445` | Berbagi file | Aktif |
 | CUPS | `:631` | Penjadwal printer | Aktif |
 | RustDesk | port dinamis | Remote desktop desktop | Aktif |
-| Cloudflare Tunnel | — | Tunnel publish ke internet | **Tidak aktif/rusak** (belum ada origin cert) |
-| nginx | `:8080` | Web server Laravel lama | **Diperahukan** (sudah dihapus) |
-| MySQL | `:3306` | DB aplikasi laundry lama | **Diperahukan** (sudah dihapus) |
+| Cloudflare Tunnel | — | Tunnel publish ke internet | — |
+
 
 Port yang bebas setelah pembersihan: `8080` dan `3306` tidak lagi listen.
 
@@ -86,30 +85,3 @@ Port yang bebas setelah pembersihan: `8080` dan `3306` tidak lagi listen.
 └── .gitignore
 ```
 
----
-
-## 5. Memulai
-
-1. Buka `http://localhost/` untuk CasaOS.
-2. Gunakan `docs/02-layanan.md` untuk layanan spesifik dan alamat aksesnya.
-3. Untuk akses dari luar, gunakan Tailscale (`localhost`) — lihat `docs/04-jaringan-keamanan.md`.
-4. Untuk perawatan, lihat `docs/05-operasi.md`.
-5. Untuk cadangan/pemulihan, lihat `docs/06-backup-pemulihan.md`.
-
-Semua perintah di dokumen ini dianggap dijalankan sebagai user yang memiliki akses sudo sesuai kebutuhan. Jangan jalankan perintah destruktif tanpa memahami efeknya.
-
----
-
-## 6. Keamanan — baca dulu
-
-- **UFW tidak aktif.** Docker membuka port di `0.0.0.0` dan umumnya melewati aturan UFW. Port Crafty `25500-25600` dan beberapa port lain terekspos ke seluruh interface.
-- SSH memakai **password authentication: yes**, root login hanya dengan key (`without-password`). Disarankan mematikan password auth setelah kunci terpasang.
-- Tidak ada cadangan otomatis yang aktif. Lihat `docs/06-backup-pemulihan.md`.
-- `recreate.sh` di home directory berisi perintah container **dan kredensial lama**. Jangan di-commit atau dipublikasikan; dokumentasi hanya merujuk keadaannya.
-- Repo ini **tidak** memuat `.env`, key, token, atau password. Kalau menambahkan file konfigurasi, jangan commit nilai asli.
-
----
-
-## 7. Disclaimer
-
-Dokumen ini adalah potret konfigurasi, bukan jaminan. Versi layanan, port, dan data dapat berubah. Selalu verifikasi dengan perintah nyata (`docker ps`, `ss -tlnp`, `systemctl status`) sebelum mengambil keputusan, terutama untuk operasi penghapusan atau pemulihan.

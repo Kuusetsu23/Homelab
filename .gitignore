@@ -1,0 +1,22 @@
+# Rahasia/konfigurasi
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+authorized_keys
+recreate.sh
+cloudflared/
+secrets/
+
+# Arsip/cadangan yang tidak perlu di repo
+backups/
+backup-*.tar
+backup-*.tar.gz
+*.tar.gz
+
+# OS/editor
+.DS_Store
